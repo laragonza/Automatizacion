@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Validator | Premium Data Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Validador <span class="gradient-text">Financiero</span></h1>
+            <p>Sube tus archivos para una validación instantánea y profesional.</p>
+        </header>
+
+        <section class="glass-card upload-section" id="dropzone">
+            <div class="upload-content" id="upload-content">
+                <div class="icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h3>Arrastra tu archivo aquí</h3>
+                <p>O haz clic para seleccionar (CSV, XLSX)</p>
+                <input type="file" id="fileInput" hidden accept=".csv, .xlsx, .xls">
+            </div>
+
+            <div class="loading-spinner hidden" id="spinner">
+                <div class="spinner"></div>
+                <p>Validando datos...</p>
+            </div>
+        </section>
+
+        <section class="results-section hidden" id="results">
+            <div class="glass-card status-card" id="status-card">
+                <h2 id="result-status">¡Validación Completada!</h2>
+                <p id="result-summary">Se encontraron 5 discrepancias.</p>
+                <div class="button-group">
+                    <a href="#" class="btn btn-primary" id="download-btn">Descargar Reporte Excel</a>
+                    <button class="btn btn-outline" id="reset-btn">Subir otro archivo</button>
+                </div>
+            </div>
+
+            <div class="glass-card preview-card">
+                <h3>Vista previa de errores</h3>
+                <div class="table-container">
+                    <table id="error-table">
+                        <thead>
+                            <tr>
+                                <th>Fila</th>
+                                <th>Columna</th>
+                                <th>Tipo de Error</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="error-body">
+                            <!-- lo rellena el js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
